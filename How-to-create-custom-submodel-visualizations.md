@@ -63,9 +63,9 @@ You might also want to add your semantic id to the `SubmodelSemanticId`-enum use
 
 Creating a visualization for a submodel element is similar to creating a submodel visualization. After you created the sub-directory for your submodel element, you have to create the `.tsx`-file and your React component. 
 
-Custom submodel visualizations use the input type `SubmodelElementVisualizationProps`, which among other data mainly contains the SubmodelElement as the `AAS-core-3` type. 
+Custom submodel visualizations use the input type `SubmodelElementVisualizationProps`, which among other data mainly contains the submodel element as the `AAS-core-3` type. 
 
-You can use this stump to develop a custom submodel visualization:
+You can use this stump to develop a custom submodel element visualization:
 
 ```
 import {
