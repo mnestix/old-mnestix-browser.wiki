@@ -12,17 +12,35 @@ As for any other contribution to Mnestix, you will have to start by forking the 
 
 ![image](https://github.com/user-attachments/assets/e9005058-5615-43a4-b6ad-132babec2145)
 
-This will create a new repository with a copy of the Mnestix source code.   
+This will create a new repository with a copy of the Mnestix source code. After creating the fork, you can clone the repository locally and start developing.
 
 # 2. Create your React component
 
-After creating the fork, you can clone the repository locally and start developing. You can find all currently existing submodel visualizations at the following path: `src/app/[locale]/viewer/_components/submodel`.
+You can find all currently existing submodel visualizations at the following path: `src/app/[locale]/viewer/_components/submodel`.
 The path for the submodel elements visualizations is this: `src/app/[locale]/viewer/_components/submodel-elements`.
 Before creating your React component, we suggest to create a directory for your submodel (element) visualization in the respective folders to put all your components in.   
 
 ## Creating a visualization for a submodel 
 
 After you created the sub-directory for your own visualizations, you can create your `.tsx`-file inside your directory and start developing the component. 
+
+Custom submodel visualizations use the input type `SubmodelDetailComponentProps`, which contains the submodel data as `AAS-core-3` type. 
+
+You can use this stump to develop a custom submodel visualization:
+
+```
+import { SubmodelDetailComponentProps } from 'app/[locale]/viewer/_components/submodel/SubmodelDetailComponentProps';
+
+export default function CustomSubmodel({submodel}: SubmodelDetailComponentProps){
+
+    return (
+            <h1>This is the custom visualization for submodel {submodel.idShort}</h1>
+    )
+}
+```
+
+
+
 In order to use your visualization, you have to provide the mapping between your visualization and the semantic id which your custom visualization should be used for. This is done in the file `src/app/[locale]/viewer/_components/submodel/SubmodelMapping.ts` which looks similar to this: 
 
 ```
