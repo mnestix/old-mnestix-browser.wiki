@@ -39,12 +39,10 @@ export default function CustomSubmodel({submodel}: SubmodelDetailComponentProps)
 }
 ```
 
-
-
-In order to use your visualization, you have to provide the mapping between your visualization and the semantic id which your custom visualization should be used for. This is done in the file `src/app/[locale]/viewer/_components/submodel/SubmodelMapping.ts` which looks similar to this: 
+In order for Mnestix to automatically use your visualization, you have to provide the mapping between your visualization and the semantic id which your custom visualization should be used for. This is done in the file `src/app/[locale]/viewer/_components/submodel/SubmodelsCustomVisualizationMap.ts` which looks similar to this: 
 
 ```
-export const submodelVisualizationsMap = {
+export const submodelsCustomVisualizationMap = {
     [SubmodelSemanticId.CoffeeConsumptionContainer]: CoffeeConsumptionDetail,
     [SubmodelSemanticId.CarbonFootprint]: CarbonFootprintDetail,
     [SubmodelSemanticId.CarbonFootprintIRDI]: CarbonFootprintDetail,
@@ -63,10 +61,30 @@ You might also want to add your semantic id to the `SubmodelSemanticId`-enum use
 
 ## Creating a visualization for a submodel element
 
-Creating a visualization for a submodel element is similar to creating a submodel visualization. After you created the sub-directory for your submodel element, you have to create the `.tsx`-file and your React component. The mapping for the submodel elements is done in the file `src/app/[locale]/viewer/_components/submodel-elements/SubmodelElementMapping.ts`, which should look similar to this: 
+Creating a visualization for a submodel element is similar to creating a submodel visualization. After you created the sub-directory for your submodel element, you have to create the `.tsx`-file and your React component. 
+
+Custom submodel visualizations use the input type `SubmodelElementVisualizationProps`, which among other data mainly contains the SubmodelElement as the `AAS-core-3` type. 
+
+You can use this stump to develop a custom submodel visualization:
 
 ```
-export const submodelElementVisualizationsMap = {
+import {
+    SubmodelElementVisualizationProps
+} from 'app/[locale]/viewer/_components/submodel-elements/SubmodelElementVisualizationProps';
+
+
+export default function CustomSubmodelElement({submodelElement, submodelId, key }: SubmodelElementVisualizationProps) {
+
+    return (
+        <h1>This is the custom visualization for submodel Element {submodelElement.idShort}</h1>
+    );
+}
+```
+
+If you want Mnestix to autmoatically apply the custom submodel element visualization for general submodel element visualizations, you have to register the mapping from semantic-id to component in the file `src/app/[locale]/viewer/_components/submodel-elements/SubmodelElementCustomVisualizationMap.ts`, which should look similar to this: 
+
+```
+export const submodelElementCustomVisualizationMap = {
     [SubmodelElementSemanticId.Address]: AddressComponent,
     [SubmodelElementSemanticId.ContactInformation]: ContactInformationComponent,
     [SubmodelElementSemanticId.Markings]: MarkingsComponent,
