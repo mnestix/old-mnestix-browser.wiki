@@ -1,8 +1,10 @@
-One of Mnestix' goals is to make it as easy as possible to visualize data. Out of the, box Mnestix already comes with a few visualizations for standardized and not standardized submodels. 
-Those include for example visualizations for the Product Carbon Footprint submodel, the Hierarchical Structures submodel and the Time Series submodel. Additionally, Mnestix provides visualizations for a couple of submodel elements, such as Address components, Document components and Entity components. 
+One of Mnestix' goals is to make it as easy as possible to visualize data. 
 
-In order to realize your own use cases, Mnestix also tries to make it as easy as possible to provide your own visualizations for submodels and submodel elements. 
-The following three steps will explain, how you can provide these visualizations. 
+Out of the box, Mnestix offers a general visualization for submodels. Additionally, Mnestix offers a selection of tailored visualizations for standardized and not standardized submodels. 
+Those include for example visualizations for the Product Carbon Footprint submodel, the Hierarchical Structures submodel and the Time Series submodel. Additionally, Mnestix provides tailored visualizations for a slection of submodel elements, such as Address components, Document components and Entity components. 
+
+In order to realize your own use cases, Mnestix provides a means to implment your own custom visualizations for submodels and submodel elements. 
+The following three steps will explain how you can provide these visualizations. 
 
 # 1. Fork the Mnestix GitHub repository
 
