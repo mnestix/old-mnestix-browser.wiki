@@ -69,11 +69,11 @@ You can use this stump to develop a custom submodel element visualization:
 
 ```
 import {
-    SubmodelElementVisualizationProps
-} from 'app/[locale]/viewer/_components/submodel-elements/SubmodelElementVisualizationProps';
+    SubmodelElementComponentProps
+} from 'app/[locale]/viewer/_components/submodel-elements/SubmodelElementComponentProps';
 
 
-export default function CustomSubmodelElement({submodelElement, submodelId, key }: SubmodelElementVisualizationProps) {
+export default function CustomSubmodelElement({submodelElement}: SubmodelElementComponentProps) {
 
     return (
         <h1>This is the custom visualization for submodel Element {submodelElement.idShort}</h1>
