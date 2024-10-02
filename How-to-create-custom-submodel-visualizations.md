@@ -22,9 +22,7 @@ Before creating your React component, we suggest to create a directory for your 
 
 ## Creating a visualization for a submodel 
 
-After you created the sub-directory for your own visualizations, you can create your `.tsx`-file inside your directory and start developing the component. 
-
-Custom submodel visualizations use the input type `SubmodelDetailComponentProps`, which contains the submodel data as `AAS-core-3` type. 
+After you created the sub-directory for your own visualizations, you can create your `.tsx`-file inside your directory and start developing the component. Custom submodel visualizations use the input type `SubmodelDetailComponentProps`, which contains the submodel data as `AAS-core-3` type. 
 
 You can use this stump to develop a custom submodel visualization:
 
@@ -61,17 +59,12 @@ You might also want to add your semantic id to the `SubmodelSemanticId`-enum use
 
 ## Creating a visualization for a submodel element
 
-Creating a visualization for a submodel element is similar to creating a submodel visualization. After you created the sub-directory for your submodel element, you have to create the `.tsx`-file and your React component. 
-
-Custom submodel visualizations use the input type `SubmodelElementVisualizationProps`, which among other data mainly contains the submodel element as the `AAS-core-3` type. 
+Creating a visualization for a submodel element is similar to creating a submodel visualization. After you created the sub-directory for your submodel element, you have to create the `.tsx`-file and your React component. Custom submodel visualizations use the input type `SubmodelElementComponentProps`, which among other data mainly contains the submodel element as the `AAS-core-3` type. 
 
 You can use this stump to develop a custom submodel element visualization:
 
 ```
-import {
-    SubmodelElementComponentProps
-} from 'app/[locale]/viewer/_components/submodel-elements/SubmodelElementComponentProps';
-
+import {SubmodelElementComponentProps} from 'app/[locale]/viewer/_components/submodel-elements/SubmodelElementComponentProps';
 
 export default function CustomSubmodelElement({submodelElement}: SubmodelElementComponentProps) {
 
